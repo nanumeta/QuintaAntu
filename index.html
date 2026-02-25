@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuintaAntü</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ──────────────────────────────────────── */
+:root {
+  --bg:        #F5F5F7;
+  --surface:   #FFFFFF;
+  --glass:     rgba(255,255,255,0.82);
+
+  --blue:      #007AFF;
+  --blue-dk:   #0056B3;
+  --blue-lt:   #E8F2FF;
+  --green:     #34C759;
+  --green-lt:  #E6F9EC;
+  --orange:    #FF9500;
+  --orange-lt: #FFF4E5;
+  --red:       #FF3B30;
+  --red-lt:    #FFE9E8;
+  --wa:        #25D366;
+
+  --t1: #1D1D1F;
+  --t2: #86868B;
+  --t3: #AEAEB2;
+  --sep: rgba(0,0,0,0.08);
+
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+
+  --sh-sm: 0 2px 8px rgba(0,0,0,.05);
+  --sh-md: 0 6px 20px rgba(0,0,0,.07);
+  --sh-lg: 0 16px 40px rgba(0,0,0,.12);
+}
+
+/* ── RESET ───────────────────────────────────────── */
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--t1);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.4;
+}
+
+/* ── NAV ─────────────────────────────────────────── */
+nav {
+  height: 60px;
+  padding: 0 24px;
+  background: var(--glass);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 0.5px solid var(--sep);
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.logo { font-size: 19px; font-weight: 800; letter-spacing: -.6px; }
+.logo span { color: var(--blue); }
+
+.seg {
+  display: flex;
+  background: rgba(118,118,128,.12);
+  border-radius: 10px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.seg-btn {
+  border: none; background: transparent;
+  padding: 6px 18px;
+  font-family: inherit; font-size: 13px; font-weight: 600;
+  border-radius: 8px; color: var(--t2); cursor: pointer;
+  transition: all .2s cubic-bezier(.4,0,.2,1);
+}
+
+.seg-btn.active {
+  background: var(--surface);
+  color: var(--t1);
+  box-shadow: 0 3px 8px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.06);
+}
+
+/* ── LAYOUT ──────────────────────────────────────── */
+.wrap { max-width: 1200px; margin: 0 auto; padding: 32px 20px; }
+
+.view { display: none; }
+.view.active {
+  display: block;
+  animation: viewIn .35s ease both;
+}
+
+@keyframes viewIn {
+  from { opacity:0; transform:translateY(8px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── TYPOGRAPHY HELPERS ──────────────────────────── */
+.page-title { font-size: 32px; font-weight: 800; letter-spacing: -1px; }
+.page-sub   { font-size: 14px; color: var(--t2); margin-top: 4px; }
+
+/* ── BUTTONS ─────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: none; border-radius: var(--r-md); cursor: pointer;
+  font-family: inherit; font-weight: 700; transition: all .18s;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, var(--blue) 0%, var(--blue-dk) 100%);
+  color: #fff;
+  padding: 11px 22px; font-size: 14px;
+  box-shadow: 0 4px 12px rgba(0,122,255,.32);
+}
+.btn-primary:hover  { opacity: .92; }
+.btn-primary:active { transform: scale(.97); opacity: .88; }
+
+.btn-ghost {
+  background: rgba(118,118,128,.1);
+  color: var(--t1);
+  padding: 9px 16px; font-size: 13px;
+}
+.btn-ghost:hover { background: rgba(118,118,128,.18); }
+
+.btn-danger {
+  background: var(--red-lt);
+  color: var(--red);
+  padding: 9px 16px; font-size: 13px;
+}
+
+.btn-wa {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--green-lt);
+  color: var(--wa);
+  border: 1px solid rgba(37,211,102,.2);
+  padding: 6px 12px; border-radius: var(--r-sm);
+  font-family: inherit; font-size: 12px; font-weight: 700;
+  text-decoration: none; cursor: pointer; transition: all .18s;
+}
+.btn-wa:hover { background: var(--wa); color: #fff; }
+.btn-wa svg { width:14px; height:14px; fill:currentColor; flex-shrink:0; }
+
+/* ── CARD ────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  border: 1px solid var(--sep);
+  box-shadow: var(--sh-md);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.card:last-child { margin-bottom: 0; }
+
+.card-head {
+  padding: 18px 22px 16px;
+  border-bottom: 0.5px solid var(--sep);
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.card-title { font-size: 16px; font-weight: 700; }
+
+/* ── STATS ───────────────────────────────────────── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat {
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  padding: 22px 20px;
+  border: 1px solid var(--sep);
+  box-shadow: var(--sh-sm);
+  transition: transform .2s;
+}
+.stat:hover { transform: scale(1.02); }
+
+.stat-icon {
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 19px; margin-bottom: 14px;
+}
+
+.stat-val { font-size: 26px; font-weight: 800; letter-spacing: -.5px; }
+.stat-lbl { font-size: 12px; font-weight: 600; color: var(--t2); margin-top: 3px; }
+
+/* ── OWNER GRID ──────────────────────────────────── */
+.owner-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+}
+
+/* ── CALENDAR ────────────────────────────────────── */
+.cal-wrap { padding: 20px 22px; }
+
+.cal-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.cal-nav-btn {
+  border: none; background: rgba(118,118,128,.1);
+  width: 32px; height: 32px;
+  border-radius: 8px; cursor: pointer;
+  font-size: 16px; color: var(--t2);
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s;
+}
+.cal-nav-btn:hover { background: rgba(118,118,128,.2); }
+
+.cal-month { font-size: 16px; font-weight: 800; text-transform: capitalize; letter-spacing: -.3px; }
+
+.cal-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 4px; }
+
+.cal-dn {
+  text-align: center; font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .5px;
+  color: var(--t3); padding: 4px 0 10px;
+}
+
+.cal-day {
+  aspect-ratio: 1;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  border-radius: 12px;
+  font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all .15s;
+  position: relative;
+}
+
+.cal-day:hover:not(.is-empty):not(.is-booked) { background: var(--bg); }
+.cal-day.is-today  { border: 2px solid var(--blue); color: var(--blue); }
+.cal-day.is-booked { background: var(--red-lt); color: var(--red); cursor: default; }
+.cal-day.is-pending{ background: var(--orange-lt); color: var(--orange); }
+.cal-day.is-empty  { cursor: default; }
+
+.cal-pip { width: 4px; height: 4px; border-radius: 50%; margin-top: 3px; }
+.is-booked  .cal-pip { background: var(--red); }
+.is-pending .cal-pip { background: var(--orange); }
+
+.cal-legend {
+  display: flex; gap: 16px; margin-top: 16px;
+}
+.leg-item {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 600; color: var(--t2);
+}
+.leg-dot {
+  width: 10px; height: 10px; border-radius: 3px;
+}
+
+/* ── EVENT LIST ──────────────────────────────────── */
+.event-list { padding: 8px 0; }
+
+.ev-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 22px;
+  border-bottom: 0.5px solid var(--sep);
+  transition: background .12s;
+}
+.ev-row:hover { background: var(--bg); }
+.ev-row:last-child { border-bottom: none; }
+
+.ev-date {
+  min-width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.ev-date-d { font-size: 18px; font-weight: 800; line-height: 1; }
+.ev-date-m { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; }
+
+.ev-info  { flex: 1; min-width: 0; }
+.ev-name  { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev-price { font-size: 12px; color: var(--t2); margin-top: 2px; }
+
+.ev-tag {
+  font-size: 9px; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .4px; padding: 2px 7px; border-radius: 6px;
+  background: var(--orange-lt); color: var(--orange);
+  display: inline-block; margin-top: 3px;
+}
+
+.btn-confirm {
+  display: inline-flex; align-items: center;
+  background: var(--green-lt);
+  color: var(--green);
+  border: 1.5px solid rgba(52,199,89,.25);
+  padding: 6px 13px; border-radius: var(--r-sm);
+  font-family: inherit; font-size: 12px; font-weight: 700;
+  cursor: pointer; white-space: nowrap;
+  transition: all .18s;
+}
+.btn-confirm:hover { background: var(--green); color: #fff; border-color: var(--green); }
+.btn-confirm:active { transform: scale(.95); }
+
+.ev-confirmed {
+  font-size: 12px; font-weight: 700;
+  color: var(--green); white-space: nowrap;
+}
+
+/* ── PHOTO GRID ──────────────────────────────────── */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px,1fr));
+  gap: 10px;
+  padding: 20px 22px;
+}
+
+.photo-item {
+  position: relative; aspect-ratio: 1;
+  border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--sep);
+}
+
+.photo-item img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+
+.photo-del {
+  position: absolute; top: 5px; right: 5px;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(255,59,48,.9); color: #fff;
+  border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2);
+  transition: transform .15s;
+}
+.photo-del:hover { transform: scale(1.1); }
+
+
+/* ── BULK UPLOAD MODAL ───────────────────────────── */
+.bulk-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px,1fr));
+  gap: 10px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 4px 2px;
+  margin-bottom: 18px;
+}
+
+.bulk-thumb {
+  position: relative; aspect-ratio: 1;
+  border-radius: 10px; overflow: hidden;
+  border: 1px solid var(--sep);
+  animation: thumbIn .2s ease both;
+}
+
+@keyframes thumbIn {
+  from { opacity:0; transform:scale(.85); }
+  to   { opacity:1; transform:scale(1); }
+}
+
+.bulk-thumb img {
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+
+.bulk-drop-zone {
+  border: 2px dashed rgba(0,122,255,.35);
+  border-radius: var(--r-lg);
+  background: var(--blue-lt);
+  padding: 32px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all .18s;
+  margin-bottom: 18px;
+}
+
+.bulk-drop-zone:hover { border-color: var(--blue); background: #dceeff; }
+.bulk-drop-icon { font-size: 32px; margin-bottom: 8px; }
+.bulk-drop-txt  { font-size: 14px; font-weight: 700; color: var(--blue); }
+.bulk-drop-sub  { font-size: 12px; color: var(--t2); margin-top: 3px; }
+
+.photo-add {
+  aspect-ratio: 1;
+  border: 2px dashed rgba(0,0,0,.14);
+  border-radius: 12px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 4px;
+  font-size: 11px; font-weight: 700;
+  color: var(--t3); cursor: pointer;
+  background: var(--bg);
+  transition: all .18s;
+}
+.photo-add:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-lt); }
+.photo-add-icon { font-size: 22px; }
+
+/* ── CAROUSEL ────────────────────────────────────── */
+.carousel {
+  position: relative; overflow: hidden;
+  aspect-ratio: 16/9; background: #e5e5ea;
+}
+
+.carousel-track {
+  display: flex; height: 100%;
+  transition: transform .4s cubic-bezier(.25,1,.5,1);
+}
+
+.carousel-slide {
+  min-width: 100%; height: 100%;
+  background-size: cover; background-position: center;
+}
+
+.carousel-empty {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 8px; color: var(--t3);
+  font-size: 14px; font-weight: 600;
+}
+
+.carousel-empty-icon { font-size: 36px; }
+
+.car-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 100%; display: flex; justify-content: space-between;
+  padding: 0 14px; pointer-events: none;
+}
+
+.car-btn {
+  pointer-events: auto;
+  background: rgba(255,255,255,.88);
+  backdrop-filter: blur(4px);
+  border: none; width: 34px; height: 34px; border-radius: 50%;
+  font-size: 16px; color: var(--t1);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,.15);
+  transition: transform .15s;
+}
+.car-btn:active { transform: scale(.9); }
+.car-btn:disabled { opacity: 0; pointer-events: none; }
+
+.car-dots {
+  position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 6px;
+}
+
+.car-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: rgba(255,255,255,.45);
+  transition: all .25s;
+}
+.car-dot.active { background: #fff; transform: scale(1.25); }
+
+/* ── CLIENT VIEW ─────────────────────────────────── */
+.hero {
+  text-align: center;
+  padding: 56px 20px 48px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: var(--blue-lt); color: var(--blue);
+  font-size: 12px; font-weight: 700;
+  padding: 5px 14px; border-radius: 20px;
+  margin-bottom: 20px; letter-spacing: .3px;
+}
+
+.hero h1 {
+  font-size: 48px; font-weight: 800; letter-spacing: -2px;
+  line-height: 1.05; margin-bottom: 14px;
+}
+
+.hero h1 span {
+  background: linear-gradient(90deg, var(--blue), var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p { font-size: 17px; color: var(--t2); max-width: 440px; margin: 0 auto 28px; line-height: 1.55; }
+
+.quinta-card {
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  box-shadow: var(--sh-md);
+  border: 1px solid var(--sep);
+  overflow: hidden;
+  max-width: 680px;
+  margin: 0 auto 32px;
+}
+
+.q-info { padding: 22px; }
+.q-name { font-size: 20px; font-weight: 800; letter-spacing: -.4px; }
+.q-addr { font-size: 13px; color: var(--t2); margin-top: 3px; }
+
+.q-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.q-tag {
+  background: var(--bg); padding: 4px 10px;
+  border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--t1);
+}
+
+.price-strip {
+  display: flex;
+  background: var(--bg);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  margin-top: 18px;
+}
+
+.price-col {
+  flex: 1; padding: 12px 16px; text-align: center;
+}
+
+.price-col:not(:last-child) { border-right: 1px solid rgba(0,0,0,.07); }
+
+.price-day-lbl {
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .5px;
+  color: var(--t2); margin-bottom: 4px;
+}
+
+.price-day-lbl.highlight { color: var(--blue); }
+
+.price-amt { font-size: 18px; font-weight: 800; }
+.price-amt.highlight { color: var(--blue); }
+
+/* ── MODALS ──────────────────────────────────────── */
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.38);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 500;
+  opacity: 0; pointer-events: none;
+  transition: opacity .22s;
+}
+
+.overlay.open {
+  opacity: 1; pointer-events: all;
+}
+
+.modal {
+  background: var(--surface);
+  width: 90%; max-width: 420px;
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: var(--sh-lg);
+  transform: scale(.94) translateY(8px);
+  transition: transform .25s cubic-bezier(.34,1.56,.64,1);
+}
+
+.overlay.open .modal { transform: scale(1) translateY(0); }
+
+.modal-title { font-size: 22px; font-weight: 800; letter-spacing: -.5px; margin-bottom: 6px; }
+.modal-sub   { font-size: 14px; color: var(--t2); margin-bottom: 22px; }
+
+/* FORM FIELDS */
+.field { margin-bottom: 16px; }
+
+.field label {
+  display: block;
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .6px;
+  color: var(--t2); margin-bottom: 6px;
+}
+
+.field input,
+.field select {
+  width: 100%; padding: 12px 14px;
+  border-radius: var(--r-md);
+  border: 1.5px solid rgba(0,0,0,.1);
+  font-family: inherit; font-size: 14px; font-weight: 500;
+  color: var(--t1); background: var(--bg);
+  outline: none; transition: border-color .15s, background .15s;
+  -webkit-appearance: none;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--blue);
+  background: var(--surface);
+}
+
+.field input[readonly] {
+  background: #EFEFEF; color: var(--t2); cursor: default;
+}
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* PRICE BADGE in modal */
+.price-badge {
+  background: var(--blue-lt);
+  border: 1px solid rgba(0,122,255,.12);
+  border-radius: var(--r-md);
+  padding: 12px 16px;
+  margin-bottom: 18px;
+}
+
+.price-badge-lbl { font-size: 11px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: .4px; }
+.price-badge-val { font-size: 20px; font-weight: 800; color: var(--blue); }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px);
+  background: var(--t1); color: #fff;
+  padding: 12px 22px; border-radius: 20px;
+  font-size: 14px; font-weight: 600;
+  box-shadow: var(--sh-lg);
+  z-index: 1000;
+  opacity: 0; transition: all .3s cubic-bezier(.34,1.56,.64,1);
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1; transform: translateX(-50%) translateY(0);
+}
+
+/* SUCCESS STATE inside modal */
+.success-box {
+  text-align: center; padding: 8px 0;
+}
+.success-icon {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--green-lt);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; margin: 0 auto 16px;
+}
+
+/* MODAL FOOTER */
+.modal-footer {
+  display: flex; gap: 10px; margin-top: 20px;
+}
+
+.modal-footer .btn-primary { flex: 2; justify-content: center; padding: 13px; }
+.modal-footer .btn-cancel  {
+  flex: 1; background: var(--bg); border: none;
+  padding: 13px; border-radius: var(--r-md);
+  font-family: inherit; font-size: 14px; font-weight: 700;
+  cursor: pointer; color: var(--t2); transition: background .15s;
+}
+.modal-footer .btn-cancel:hover { background: #e5e5ea; }
+
+/* ── RESPONSIVE ──────────────────────────────────── */
+@media (max-width: 800px) {
+  .owner-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .hero h1    { font-size: 36px; }
+  .field-row  { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr; }
+}
+
+/* ── VIEW TOGGLE ─────────────────────────────────── */
+.view-toggle {
+  width: 30px; height: 30px;
+  border-radius: 8px; border: 1.5px solid var(--sep);
+  background: transparent; cursor: pointer;
+  font-size: 15px; color: var(--t3);
+  display: flex; align-items: center; justify-content: center;
+  transition: all .15s;
+}
+.view-toggle.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+.view-toggle:hover:not(.active) { background: var(--bg); color: var(--t1); }
+
+/* ── TABLE VIEW ──────────────────────────────────── */
+.res-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 13px;
+}
+.res-table th {
+  padding: 10px 14px; text-align: left;
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .5px;
+  color: var(--t3); border-bottom: 1px solid var(--sep);
+  background: var(--bg);
+}
+.res-table td {
+  padding: 12px 14px;
+  border-bottom: 0.5px solid var(--sep);
+  color: var(--t1); font-weight: 500;
+  vertical-align: middle;
+}
+.res-table tr:last-child td { border-bottom: none; }
+.res-table tr:hover td { background: var(--bg); }
+
+/* ── ACTION BUTTONS in list/table ────────────────── */
+.btn-icon {
+  width: 28px; height: 28px;
+  border-radius: 8px; border: 1.5px solid var(--sep);
+  background: transparent; cursor: pointer;
+  font-size: 14px; color: var(--t2);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: all .15s;
+}
+.btn-icon:hover { background: var(--bg); color: var(--t1); }
+.btn-icon.danger:hover { background: var(--red-lt); color: var(--red); border-color: var(--red); }
+.btn-icon.edit:hover  { background: var(--blue-lt); color: var(--blue); border-color: var(--blue); }
+
+/* ── NOTES textarea ──────────────────────────────── */
+.field textarea {
+  width: 100%; padding: 10px 14px;
+  border-radius: var(--r-md);
+  border: 1.5px solid rgba(0,0,0,.1);
+  font-family: inherit; font-size: 13px; font-weight: 500;
+  color: var(--t1); background: var(--bg);
+  outline: none; resize: vertical; min-height: 72px;
+  transition: border-color .15s;
+  line-height: 1.5;
+}
+.field textarea:focus { border-color: var(--blue); background: var(--surface); }
+
+/* ── PRICES MODAL ────────────────────────────────── */
+.price-setting {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0; border-bottom: 0.5px solid var(--sep);
+}
+.price-setting:last-child { border-bottom: none; }
+.price-setting-lbl { font-size: 14px; font-weight: 600; }
+.price-setting-sub { font-size: 12px; color: var(--t2); margin-top: 2px; }
+.price-input {
+  width: 130px; padding: 10px 12px;
+  border-radius: var(--r-md); border: 1.5px solid var(--sep);
+  font-family: inherit; font-size: 15px; font-weight: 700;
+  color: var(--blue); text-align: right;
+  background: var(--blue-lt); outline: none;
+  transition: border-color .15s;
+}
+.price-input:focus { border-color: var(--blue); }
+
+/* ── PAYMENT SECTION ─────────────────────────────── */
+.payment-section {
+  background: var(--bg);
+  border-radius: var(--r-md);
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid var(--sep);
+}
+
+.payment-section-title {
+  font-size: 13px; font-weight: 700;
+  color: var(--t1); margin-bottom: 14px;
+}
+
+.payment-summary {
+  background: var(--surface);
+  border-radius: var(--r-sm);
+  padding: 14px;
+  border: 1px solid var(--sep);
+}
+
+.ps-row {
+  display: flex; justify-content: space-between;
+  font-size: 13px; color: var(--t2);
+  margin-bottom: 6px;
+}
+
+.ps-row strong { font-weight: 700; color: var(--t1); }
+
+.ps-balance {
+  border-top: 1px solid var(--sep);
+  padding-top: 8px; margin-top: 4px;
+  font-weight: 700;
+}
+
+.ps-balance strong { font-size: 15px; }
+
+.pay-bar-track {
+  height: 6px; border-radius: 20px;
+  background: var(--sep); margin-top: 10px;
+  overflow: hidden;
+}
+
+.pay-bar-fill {
+  height: 100%; border-radius: 20px;
+  background: var(--green);
+  transition: width .4s cubic-bezier(.4,0,.2,1);
+  width: 0%;
+}
+
+/* ── PAYMENT PILL in event list ──────────────────── */
+.pay-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 700;
+  padding: 3px 9px; border-radius: 20px;
+  white-space: nowrap;
+}
+
+.pay-pill.full    { background: var(--green-lt);  color: #1A7A33; }
+.pay-pill.partial { background: var(--orange-lt); color: #C26800; }
+.pay-pill.none    { background: var(--red-lt);    color: var(--red); }
+
+/* ── LOGIN OVERLAY ───────────────────────────────── */
+#login-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity .4s ease;
+}
+#login-overlay.hidden {
+  opacity: 0; pointer-events: none;
+}
+.login-card {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 32px;
+  padding: 48px 40px;
+  width: 90%; max-width: 380px;
+  text-align: center;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+  animation: loginIn .5s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes loginIn {
+  from { opacity:0; transform: scale(.88) translateY(20px); }
+  to   { opacity:1; transform: scale(1)  translateY(0); }
+}
+.login-logo {
+  font-size: 28px; font-weight: 800; letter-spacing: -.8px;
+  color: #fff; margin-bottom: 4px;
+}
+.login-logo span { color: #60a5fa; }
+.login-subtitle {
+  font-size: 13px; color: rgba(255,255,255,0.45);
+  font-weight: 500; margin-bottom: 36px;
+}
+.login-label {
+  display: block; font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .8px;
+  color: rgba(255,255,255,0.5); text-align: left; margin-bottom: 8px;
+}
+.login-input-wrap { position: relative; margin-bottom: 20px; }
+.login-input {
+  width: 100%; padding: 14px 48px 14px 16px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.07);
+  font-family: inherit; font-size: 15px; font-weight: 600;
+  color: #fff; outline: none; letter-spacing: .08em;
+  transition: border-color .2s, background .2s;
+  -webkit-text-security: disc;
+}
+.login-input:focus {
+  border-color: #60a5fa;
+  background: rgba(255,255,255,0.11);
+}
+.login-input.error { border-color: #ff6b6b !important; animation: shake .3s ease; }
+@keyframes shake {
+  0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)}
+}
+.login-eye {
+  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer;
+  font-size: 18px; color: rgba(255,255,255,0.35);
+  transition: color .15s; padding: 4px;
+}
+.login-eye:hover { color: rgba(255,255,255,0.7); }
+.login-btn {
+  width: 100%; padding: 15px;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  border: none; border-radius: 14px;
+  color: #fff; font-family: inherit; font-size: 15px; font-weight: 800;
+  cursor: pointer; letter-spacing: -.2px;
+  box-shadow: 0 8px 24px rgba(59,130,246,0.4);
+  transition: all .18s;
+}
+.login-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(59,130,246,0.5); }
+.login-btn:active { transform: scale(.97); }
+.login-error {
+  font-size: 13px; color: #ff8a80; font-weight: 600;
+  margin-top: 12px; min-height: 20px;
+  transition: opacity .2s;
+}
+.login-hint {
+  font-size: 11px; color: rgba(255,255,255,0.2);
+  margin-top: 28px; font-weight: 500;
+}
+
+/* Ocultar botón Panel en nav cuando no está autenticado */
+#btn-panel { transition: opacity .2s; }
+#btn-panel.locked { opacity: 0.35; cursor: not-allowed; }
+
+/* Badge de sesión activa */
+.admin-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(52,199,89,.15); border: 1px solid rgba(52,199,89,.3);
+  color: #34C759; font-size: 11px; font-weight: 700;
+  padding: 4px 12px; border-radius: 20px; cursor: pointer;
+  transition: all .15s;
+}
+.admin-badge:hover { background: rgba(255,59,48,.15); border-color: rgba(255,59,48,.3); color: #FF3B30; }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Quinta<span>Antü</span></div>
+  <div class="seg">
+    <button class="seg-btn" id="btn-panel" onclick="requestAdmin(this)">🔒 Panel</button>
+    <button class="seg-btn active" id="btn-reservar" onclick="showView('client', this)">Reservar</button>
+  </div>
+  <div id="session-badge" style="display:none">
+    <span class="admin-badge" onclick="logout()" title="Cerrar sesión">✓ Admin · Salir</span>
+  </div>
+</nav>
+
+<!-- ════════════════ OWNER VIEW ════════════════ -->
+<div class="wrap">
+<div id="view-owner" class="view">
+
+  <!-- Header -->
+  <div style="display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:26px;">
+    <div>
+      <div class="page-title">Quinta Antü</div>
+      <div class="page-sub">Del Viso, Buenos Aires</div>
+    </div>
+    <button class="btn btn-primary" onclick="openModal('booking')">+ Nueva reserva</button>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat">
+      <div class="stat-icon" style="background:var(--green-lt)">💵</div>
+      <div class="stat-val" id="s-cobrado" style="color:var(--green)">$0</div>
+      <div class="stat-lbl">Cobrado en total</div>
+      <div class="stat-sub" id="s-cobrado-sub"></div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon" style="background:var(--red-lt)">⏳</div>
+      <div class="stat-val" id="s-saldo" style="color:var(--red)">$0</div>
+      <div class="stat-lbl">Saldo por cobrar</div>
+      <div class="stat-sub" id="s-saldo-sub"></div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon" style="background:var(--blue-lt)">📅</div>
+      <div class="stat-val" id="s-proximo" style="color:var(--blue)">—</div>
+      <div class="stat-lbl">Próximo evento</div>
+      <div class="stat-sub" id="s-proximo-sub"></div>
+    </div>
+  </div>
+
+  <!-- Main grid -->
+  <div class="owner-grid">
+
+    <!-- LEFT -->
+    <div>
+      <!-- Calendar -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Disponibilidad</span>
+          <div style="display:flex;gap:10px">
+            <span style="font-size:11px;font-weight:600;color:var(--t2)">🟢 Libre</span>
+            <span style="font-size:11px;font-weight:600;color:var(--t2)">🔴 Ocupado</span>
+          </div>
+        </div>
+        <div class="cal-wrap">
+          <div class="cal-nav">
+            <button class="cal-nav-btn" onclick="shiftMonth('admin',-1)">‹</button>
+            <div class="cal-month" id="cal-owner-label"></div>
+            <button class="cal-nav-btn" onclick="shiftMonth('admin',1)">›</button>
+          </div>
+          <div class="cal-grid" id="cal-owner"></div>
+          <div class="cal-legend">
+            <div class="leg-item"><div class="leg-dot" style="background:var(--red-lt);border:1px solid var(--red);"></div>Ocupado</div>
+            <div class="leg-item"><div class="leg-dot" style="background:var(--orange-lt);border:1px solid var(--orange);"></div>Pendiente</div>
+            <div class="leg-item"><div class="leg-dot" style="background:var(--blue);border-radius:50%;width:10px;height:10px;"></div>Hoy</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo manager -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Galería</span>
+          <button class="btn btn-ghost" onclick="document.getElementById('photo-input').click()">+ Cargar fotos</button>
+          <input type="file" id="photo-input" accept="image/*" multiple style="display:none" onchange="previewBulk(this)">
+        </div>
+        <div class="photo-grid" id="photo-grid"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div>
+      <!-- Reservas card con controles -->
+      <div class="card" style="height:fit-content">
+        <div class="card-head">
+          <span class="card-title">Reservas</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button class="view-toggle active" id="toggle-list" onclick="setListView('list')" title="Lista">☰</button>
+            <button class="view-toggle" id="toggle-table" onclick="setListView('table')" title="Tabla">⊞</button>
+            <button class="btn btn-ghost" style="font-size:12px;padding:7px 12px;" onclick="exportCSV()">↓ CSV</button>
+            <button class="btn btn-ghost" style="font-size:12px;padding:7px 12px;color:var(--blue);" onclick="openModal('prices')">⚙ Precios</button>
+          </div>
+        </div>
+        <div id="event-list"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════ CLIENT VIEW ════════════════ -->
+<div id="view-client" class="view active">
+
+  <div class="hero">
+    <div class="hero-badge">✨ Disponibilidad inmediata</div>
+    <h1>Tus mejores momentos<br><span>comienzan acá</span></h1>
+    <p>Alquilá la quinta perfecta para tu festejo. Por el día, sin complicaciones.</p>
+    <button class="btn btn-primary" style="padding:14px 36px;font-size:16px;border-radius:16px;"
+      onclick="openCalModal()">Ver disponibilidad →</button>
+  </div>
+
+  <div class="quinta-card">
+    <!-- Carousel -->
+    <div class="carousel">
+      <div class="carousel-track" id="carousel-track"></div>
+      <div class="car-nav">
+        <button class="car-btn" onclick="slide(-1)">‹</button>
+        <button class="car-btn" onclick="slide(1)">›</button>
+      </div>
+      <div class="car-dots" id="car-dots"></div>
+    </div>
+
+    <!-- Info -->
+    <div class="q-info">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+        <div>
+          <div class="q-name">Quinta Antü</div>
+          <div class="q-addr">📍 Pedro Zanni 5925, Del Viso</div>
+        </div>
+      </div>
+
+      <div class="q-tags">
+        <span class="q-tag">🏊 Pileta</span>
+        <span class="q-tag">🍖 Quincho (30 pers)</span>
+        <span class="q-tag">🌿 Jardín</span>
+        <span class="q-tag">🅿 Estacionamiento</span>
+      </div>
+
+      <div class="price-strip">
+        <div class="price-col">
+          <div class="price-day-lbl">Lun — Jue</div>
+          <div class="price-amt">$150.000</div>
+        </div>
+        <div class="price-col">
+          <div class="price-day-lbl highlight">Vie — Dom</div>
+          <div class="price-amt highlight">$200.000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div><!-- /wrap -->
+
+<!-- ══ MODAL: Admin nueva reserva ══ -->
+<div class="overlay" id="overlay-booking" onclick="maybeClose(event,'booking')">
+  <div class="modal">
+    <div class="modal-title">Nueva reserva</div>
+    <div class="modal-sub">Agregá un evento al calendario.</div>
+
+    <div class="field">
+      <label>Nombre del cliente</label>
+      <input type="text" id="f-client" placeholder="Ej: Cumple de Anto 🎂">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Fecha</label>
+        <input type="date" id="f-date">
+      </div>
+      <div class="field">
+        <label>Valor acordado</label>
+        <input type="number" id="f-price" placeholder="200000">
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="saveBooking()">Guardar reserva</button>
+      <button class="btn-cancel" onclick="closeModal('booking')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: Calendario cliente ══ -->
+<div class="overlay" id="overlay-cal" onclick="maybeClose(event,'cal')">
+  <div class="modal" style="max-width:480px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <div class="modal-title" style="margin:0">Disponibilidad</div>
+      <button onclick="closeModal('cal')" style="border:none;background:rgba(118,118,128,.1);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;color:var(--t2);display:flex;align-items:center;justify-content:center;">✕</button>
+    </div>
+
+    <div class="cal-nav">
+      <button class="cal-nav-btn" onclick="shiftMonth('client',-1)">‹</button>
+      <div class="cal-month" id="cal-client-label"></div>
+      <button class="cal-nav-btn" onclick="shiftMonth('client',1)">›</button>
+    </div>
+    <div class="cal-grid" id="cal-client" style="margin-top:16px"></div>
+
+    <div class="cal-legend" style="margin-top:16px;justify-content:center">
+      <div class="leg-item"><div class="leg-dot" style="background:white;border:2px solid var(--blue);border-radius:50%"></div>Libre</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--red-lt);border:1px solid var(--red)"></div>Ocupado</div>
+    </div>
+
+    <p style="text-align:center;font-size:13px;color:var(--t2);margin-top:14px">Tocá un día libre para solicitar tu reserva</p>
+  </div>
+</div>
+
+<!-- ══ MODAL: Formulario cliente ══ -->
+<div class="overlay" id="overlay-inquiry" onclick="maybeClose(event,'inquiry')">
+  <div class="modal">
+    <div class="modal-title">Solicitar fecha</div>
+    <div class="modal-sub">Completá tus datos y te contactamos.</div>
+
+    <div class="field-row">
+      <div class="field">
+        <label>Tu nombre</label>
+        <input type="text" id="c-name" placeholder="Ej: Fernando">
+      </div>
+      <div class="field">
+        <label>WhatsApp</label>
+        <input type="tel" id="c-phone" placeholder="11 1234 5678">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Fecha seleccionada</label>
+      <input type="date" id="c-date" readonly>
+    </div>
+
+    <div class="price-badge">
+      <div class="price-badge-lbl">Valor estimado</div>
+      <div class="price-badge-val" id="c-price-display">$0</div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="saveInquiry()">Solicitar reserva</button>
+      <button class="btn-cancel" onclick="closeModal('inquiry')">Volver</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: Confirmación ══ -->
+<div class="overlay" id="overlay-confirm" onclick="maybeClose(event,'confirm')">
+  <div class="modal" style="text-align:center">
+    <div class="success-box">
+      <div class="success-icon">🎉</div>
+      <div class="modal-title">¡Solicitud enviada!</div>
+      <p style="color:var(--t2);font-size:14px;margin-top:6px;margin-bottom:20px">
+        Te vamos a contactar pronto para confirmar la fecha y coordinar la seña.
+      </p>
+      <div class="price-badge" style="text-align:left">
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px">
+          <span style="color:var(--t2)">Fecha</span>
+          <strong id="conf-date">—</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:13px">
+          <span style="color:var(--t2)">Valor estimado</span>
+          <strong id="conf-price">—</strong>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:13px;" onclick="closeModal('confirm')">Entendido 👍</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: Carga masiva de fotos ══ -->
+<div class="overlay" id="overlay-bulk" onclick="maybeClose(event,'bulk')">
+  <div class="modal" style="max-width:520px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+      <div>
+        <div class="modal-title" style="margin:0">Cargar fotos</div>
+        <div id="bulk-count" style="font-size:13px;color:var(--t2);margin-top:2px">0 fotos</div>
+      </div>
+      <button onclick="closeModal('bulk')" style="border:none;background:rgba(118,118,128,.1);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;color:var(--t2);display:flex;align-items:center;justify-content:center;">✕</button>
+    </div>
+
+    <div class="bulk-drop-zone" onclick="document.getElementById('photo-input').click()">
+      <div class="bulk-drop-icon">📁</div>
+      <div class="bulk-drop-txt">Tocá para agregar más fotos</div>
+      <div class="bulk-drop-sub">PNG, JPG, HEIC — sin límite</div>
+    </div>
+
+    <div class="bulk-preview-grid" id="bulk-preview-grid"></div>
+
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="confirmBulk()">Guardar fotos</button>
+      <button class="btn-cancel" onclick="closeModal('bulk')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: Editar reserva ══ -->
+<div class="overlay" id="overlay-edit" onclick="maybeClose(event,'edit')">
+  <div class="modal" style="max-width:460px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+      <div class="modal-title" style="margin:0">Editar reserva</div>
+      <button onclick="closeModal('edit')" style="border:none;background:rgba(118,118,128,.1);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;color:var(--t2);display:flex;align-items:center;justify-content:center;">✕</button>
+    </div>
+
+    <div class="field">
+      <label>Nombre del cliente</label>
+      <input type="text" id="e-client">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Fecha</label>
+        <input type="date" id="e-date">
+      </div>
+      <div class="field">
+        <label>Valor total ($)</label>
+        <input type="number" id="e-price" oninput="updatePaymentCalc()">
+      </div>
+    </div>
+
+    <!-- SECCIÓN DE PAGOS -->
+    <div class="payment-section">
+      <div class="payment-section-title">💳 Pagos recibidos</div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Seña / 1er pago ($)</label>
+          <input type="number" id="e-paid1" placeholder="0" oninput="updatePaymentCalc()">
+        </div>
+        <div class="field">
+          <label>2do pago ($) <span style="font-weight:400;color:var(--t3)">(opcional)</span></label>
+          <input type="number" id="e-paid2" placeholder="0" oninput="updatePaymentCalc()">
+        </div>
+      </div>
+
+      <!-- Resumen automático -->
+      <div class="payment-summary" id="payment-summary">
+        <div class="ps-row">
+          <span>Total acordado</span>
+          <strong id="ps-total">$0</strong>
+        </div>
+        <div class="ps-row">
+          <span>Total recibido</span>
+          <strong id="ps-paid" style="color:var(--green)">$0</strong>
+        </div>
+        <div class="ps-row ps-balance">
+          <span>Saldo pendiente</span>
+          <strong id="ps-balance">$0</strong>
+        </div>
+        <div class="pay-bar-track">
+          <div class="pay-bar-fill" id="pay-bar-fill"></div>
+        </div>
+        <div id="ps-status-txt" style="font-size:11px;font-weight:700;margin-top:6px;text-align:right"></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Teléfono / WhatsApp</label>
+      <input type="tel" id="e-phone" placeholder="11 1234 5678">
+    </div>
+    <div class="field">
+      <label>Notas internas</label>
+      <textarea id="e-notes" placeholder="Detalles del evento, necesidades especiales, etc..."></textarea>
+    </div>
+    <div class="field">
+      <label>Estado</label>
+      <select id="e-status">
+        <option value="confirmed">Confirmada</option>
+        <option value="pending">Pendiente</option>
+      </select>
+    </div>
+    <input type="hidden" id="e-id">
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="saveEdit()">Guardar cambios</button>
+      <button class="btn-cancel" style="color:var(--red);font-weight:700;" onclick="deleteBooking()">🗑 Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: Configurar precios ══ -->
+<div class="overlay" id="overlay-prices" onclick="maybeClose(event,'prices')">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <div class="modal-title" style="margin:0">Precios</div>
+      <button onclick="closeModal('prices')" style="border:none;background:rgba(118,118,128,.1);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;color:var(--t2);display:flex;align-items:center;justify-content:center;">✕</button>
+    </div>
+    <p style="font-size:13px;color:var(--t2);margin-bottom:20px">Estos valores se usan para calcular el precio estimado al cliente.</p>
+    <div class="price-setting">
+      <div>
+        <div class="price-setting-lbl">Lunes a Jueves</div>
+        <div class="price-setting-sub">Días de semana</div>
+      </div>
+      <input class="price-input" type="number" id="p-weekday" placeholder="150000">
+    </div>
+    <div class="price-setting">
+      <div>
+        <div class="price-setting-lbl">Viernes a Domingo</div>
+        <div class="price-setting-sub">Fin de semana</div>
+      </div>
+      <input class="price-input" type="number" id="p-weekend" placeholder="200000">
+    </div>
+    <div class="modal-footer" style="margin-top:24px">
+      <button class="btn btn-primary" onclick="savePrices()">Guardar precios</button>
+      <button class="btn-cancel" onclick="closeModal('prices')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══════════════════════════════════════
+   STATE
+═══════════════════════════════════════ */
+const DEFAULT_BOOKINGS = [
+  { id: 1, client: "Cumple de Anto 🎂", date: "2025-03-22", price: 200000, paid1: 100000, paid2: 0, status: "confirmed", phone: "", notes: "" },
+  { id: 2, client: "Bautismo Mateo",     date: "2025-03-28", price: 150000, paid1: 150000, paid2: 0, status: "confirmed", phone: "", notes: "" },
+];
+
+let bookings;
+try { bookings = JSON.parse(localStorage.getItem('qa_bookings')) || DEFAULT_BOOKINGS; } catch(e) { bookings = DEFAULT_BOOKINGS.slice(); }
+
+// Precios configurables
+let prices;
+try { prices = JSON.parse(localStorage.getItem('qa_prices')) || { weekday: 150000, weekend: 200000 }; } catch(e) { prices = { weekday: 150000, weekend: 200000 }; }
+
+// Vista activa: 'list' o 'table'
+let listView = 'list';
+let photos;
+try { photos = JSON.parse(localStorage.getItem('qa_photos')) || []; } catch(e) { photos = []; }
+let carSlide  = 0;
+
+// Separate Date objects for each calendar (never shared)
+let ownerCal  = new Date();
+let clientCal = new Date();
+
+/* ═══════════════════════════════════════
+   BOOT
+═══════════════════════════════════════ */
+window.addEventListener('load', () => {
+  renderOwnerCal();
+  renderStats();
+  renderEventList();
+  renderPhotos();
+});
+
+/* ═══════════════════════════════════════
+   VIEWS
+═══════════════════════════════════════ */
+/* ═══════════════════════════════════════
+   AUTH
+═══════════════════════════════════════ */
+const ADMIN_HASH = '8c9d0f46d9ab9b79618e4518cc1f1a7bc5fcd42ad8665cdd90685606af41240c';
+// ↑ Reemplazá ese hash por el de tu contraseña real
+
+let adminUnlocked = false;
+
+async function hashPassword(pw) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+
+function requestAdmin(btn) {
+  if (adminUnlocked) {
+    showView('owner', btn);
+    return;
+  }
+  // Mostrar overlay de login
+  const overlay = document.getElementById('login-overlay');
+  overlay.classList.remove('hidden');
+  setTimeout(() => document.getElementById('login-pass').focus(), 100);
+}
+
+async function doLogin() {
+  const input  = document.getElementById('login-pass');
+  const errEl  = document.getElementById('login-error');
+  const pw     = input.value;
+
+  if (!pw) { errEl.textContent = 'Ingresá tu contraseña'; return; }
+
+  const hash = await hashPassword(pw);
+
+  if (hash === ADMIN_HASH) {
+    // ✓ Correcto
+    adminUnlocked = true;
+    document.getElementById('login-overlay').classList.add('hidden');
+    input.value = '';
+    errEl.textContent = '';
+
+    // Actualizar nav
+    document.getElementById('btn-panel').textContent = '⚙ Panel';
+    document.getElementById('session-badge').style.display = 'block';
+
+    // Mostrar panel admin
+    const panelBtn = document.getElementById('btn-panel');
+    showView('owner', panelBtn);
+  } else {
+    // ✗ Incorrecto
+    input.classList.add('error');
+    errEl.textContent = 'Contraseña incorrecta';
+    input.value = '';
+    setTimeout(() => { input.classList.remove('error'); input.focus(); }, 500);
+  }
+}
+
+function logout() {
+  if (!confirm('¿Cerrar sesión de administrador?')) return;
+  adminUnlocked = false;
+  document.getElementById('btn-panel').textContent = '🔒 Panel';
+  document.getElementById('session-badge').style.display = 'none';
+  // Volver a vista cliente
+  const reservarBtn = document.getElementById('btn-reservar');
+  showView('client', reservarBtn);
+  showToast('Sesión cerrada', '🔒');
+}
+
+function toggleLoginEye() {
+  const input = document.getElementById('login-pass');
+  const btn   = document.getElementById('login-eye-btn');
+  if (input.type === 'password') {
+    input.type = 'text'; input.style.letterSpacing = 'normal'; btn.textContent = '🙈';
+  } else {
+    input.type = 'password'; input.style.letterSpacing = '.08em'; btn.textContent = '👁';
+  }
+}
+
+// Cerrar login tocando el fondo
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('login-overlay').addEventListener('click', function(e) {
+    if (e.target === this) this.classList.add('hidden');
+  });
+});
+
+/* ═══════════════════════════════════════
+   VIEWS
+═══════════════════════════════════════ */
+function showView(id, btn) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('view-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ═══════════════════════════════════════
+   MODALS
+═══════════════════════════════════════ */
+function openModal(id) {
+  document.getElementById('overlay-' + id).classList.add('open');
+  if (id === 'prices') openModal_prices_prefill();
+}
+
+function closeModal(id) {
+  document.getElementById('overlay-' + id).classList.remove('open');
+  if (id === 'bulk') bulkSrcs = [];
+}
+
+function maybeClose(e, id) {
+  if (e.target === e.currentTarget) closeModal(id);
+}
+
+/* ═══════════════════════════════════════
+   TOAST
+═══════════════════════════════════════ */
+function showToast(msg, emoji = '✅') {
+  const t = document.getElementById('toast');
+  t.textContent = emoji + '  ' + msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+/* ═══════════════════════════════════════
+   PERSIST
+═══════════════════════════════════════ */
+function persist() {
+  localStorage.setItem('qa_bookings', JSON.stringify(bookings));
+}
+
+function refreshAll() {
+  persist();
+  renderOwnerCal();
+  renderStats();
+  renderEventList();
+}
+
+/* ═══════════════════════════════════════
+   CALENDAR (shared renderer)
+═══════════════════════════════════════ */
+const DAYS = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+
+function renderCal(gridId, labelId, dateRef, onClickFree) {
+  const grid  = document.getElementById(gridId);
+  const label = document.getElementById(labelId);
+  grid.innerHTML = '';
+
+  const year  = dateRef.getFullYear();
+  const month = dateRef.getMonth();
+  label.textContent = dateRef.toLocaleString('es-ES', { month: 'long', year: 'numeric' });
+
+  // Day names
+  DAYS.forEach(n => {
+    const el = document.createElement('div');
+    el.className = 'cal-dn';
+    el.textContent = n;
+    grid.appendChild(el);
+  });
+
+  const firstDay   = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const todayStr   = new Date().toISOString().split('T')[0];
+
+  // Empty cells
+  for (let i = 0; i < firstDay; i++) {
+    const el = document.createElement('div');
+    el.className = 'cal-day is-empty';
+    grid.appendChild(el);
+  }
+
+  // Day cells
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dayStr  = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const booking = bookings.find(b => b.date === dayStr);
+    const el      = document.createElement('div');
+    el.className  = 'cal-day';
+    el.innerHTML  = d;
+
+    if (dayStr === todayStr) el.classList.add('is-today');
+
+    if (booking) {
+      el.classList.add(booking.status === 'pending' ? 'is-pending' : 'is-booked');
+      el.innerHTML += '<div class="cal-pip"></div>';
+      el.title = booking.client;
+    } else if (onClickFree) {
+      el.addEventListener('click', () => onClickFree(dayStr));
+    }
+
+    grid.appendChild(el);
+  }
+}
+
+function renderOwnerCal() {
+  renderCal('cal-owner', 'cal-owner-label', ownerCal, dayStr => {
+    document.getElementById('f-date').value = dayStr;
+    openModal('booking');
+  });
+}
+
+function renderClientCal() {
+  renderCal('cal-client', 'cal-client-label', clientCal, dayStr => {
+    openInquiry(dayStr);
+  });
+}
+
+function shiftMonth(who, delta) {
+  if (who === 'admin') {
+    ownerCal.setMonth(ownerCal.getMonth() + delta);
+    renderOwnerCal();
+  } else {
+    clientCal.setMonth(clientCal.getMonth() + delta);
+    renderClientCal();
+  }
+}
+
+/* ═══════════════════════════════════════
+   STATS
+═══════════════════════════════════════ */
+function renderStats() {
+  const today = new Date().toISOString().split('T')[0];
+
+  // COBRADO: suma de todos los pagos reales recibidos
+  const cobrado = bookings.reduce((s, b) => s + (b.paid1||0) + (b.paid2||0), 0);
+
+  // SALDO: lo que falta cobrar de reservas confirmadas futuras
+  const saldo = bookings
+    .filter(b => b.date >= today && b.status === 'confirmed')
+    .reduce((s, b) => {
+      const pagado = (b.paid1||0) + (b.paid2||0);
+      return s + Math.max(0, (b.price||0) - pagado);
+    }, 0);
+
+  // PRÓXIMO EVENTO
+  const futuras = bookings
+    .filter(b => b.date >= today)
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  const prox = futuras[0];
+  let proxTxt = '—';
+  let proxSub = 'Sin eventos próximos';
+
+  if (prox) {
+    const dt   = new Date(prox.date + 'T00:00:00');
+    const diff = Math.round((dt - new Date().setHours(0,0,0,0)) / 86400000);
+    proxTxt = diff === 0 ? '¡Hoy!' : diff === 1 ? 'Mañana' : 'en ' + diff + ' días';
+    proxSub = prox.client + ' · ' + dt.toLocaleDateString('es-AR', { day:'numeric', month:'short' });
+  }
+
+  // Cuántas reservas tienen saldo pendiente
+  const conSaldo = bookings.filter(b => b.date >= today && b.status === 'confirmed' && ((b.paid1||0)+(b.paid2||0)) < (b.price||0)).length;
+  const totalConf = bookings.filter(b => b.date >= today && b.status === 'confirmed').length;
+
+  document.getElementById('s-cobrado').textContent     = '$' + cobrado.toLocaleString('es-AR');
+  document.getElementById('s-cobrado-sub').textContent = cobrado > 0 ? 'de $' + bookings.reduce((s,b)=>s+(b.price||0),0).toLocaleString('es-AR') + ' acordado' : 'Sin cobros registrados';
+
+  document.getElementById('s-saldo').textContent       = saldo > 0 ? '$' + saldo.toLocaleString('es-AR') : '$0';
+  document.getElementById('s-saldo-sub').textContent   = conSaldo > 0 ? conSaldo + ' evento' + (conSaldo>1?'s':'') + ' con saldo pendiente' : 'Todo al día ✓';
+  document.getElementById('s-saldo').style.color       = saldo > 0 ? 'var(--red)' : 'var(--green)';
+
+  document.getElementById('s-proximo').textContent     = proxTxt;
+  document.getElementById('s-proximo-sub').textContent = proxSub;
+}
+
+/* ═══════════════════════════════════════
+   EVENT LIST
+═══════════════════════════════════════ */
+function setListView(v) {
+  listView = v;
+  document.getElementById('toggle-list').classList.toggle('active', v === 'list');
+  document.getElementById('toggle-table').classList.toggle('active', v === 'table');
+  renderEventList();
+}
+
+function waLink(phone) {
+  if (!phone) return '';
+  let num = phone.replace(/\D/g, '');
+  if (num.length === 10) num = '549' + num;
+  return `<a class="btn-wa" href="https://wa.me/${num}" target="_blank">
+    <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.38 1.26 4.81L2.05 22l5.42-1.42c1.38.75 2.95 1.18 4.57 1.18 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.52 14.06c-.23.64-1.36 1.22-1.88 1.29-.5.07-1.13.1-1.82-.11-.42-.13-.96-.3-1.65-.59-2.91-1.26-4.81-4.18-4.96-4.38-.14-.2-1.16-1.54-1.16-2.94s.73-2.08 1-2.37c.25-.27.55-.34.73-.34l.53.01c.17 0 .4-.06.63.48l.81 1.97c.06.15.1.32.02.5l-.3.55-.45.52c-.15.15-.3.32-.13.62.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.14.47.12.65-.07l.57-.67c.2-.25.4-.2.67-.12l1.92.9c.3.14.49.21.56.33.07.12.07.68-.16 1.32z"/></svg>
+    WhatsApp
+  </a>`;
+}
+
+function renderEventList() {
+  const container = document.getElementById('event-list');
+  container.innerHTML = '';
+
+  const today  = new Date().toISOString().split('T')[0];
+  const sorted = bookings
+    .filter(b => b.date >= today)
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  if (!sorted.length) {
+    container.innerHTML = '<p style="text-align:center;color:var(--t2);font-size:13px;padding:28px;">Sin eventos próximos</p>';
+    return;
+  }
+
+  if (listView === 'table') {
+    // TABLE VIEW
+    const table = document.createElement('table');
+    table.className = 'res-table';
+    table.innerHTML = `<thead><tr>
+      <th>Fecha</th><th>Cliente</th><th>Valor</th><th>Estado</th><th>Acciones</th>
+    </tr></thead>`;
+    const tbody = document.createElement('tbody');
+
+    sorted.forEach(b => {
+      const d      = new Date(b.date + 'T00:00:00');
+      const isPend = b.status === 'pending';
+      const tr     = document.createElement('tr');
+      tr.innerHTML = `
+        <td style="font-weight:700;white-space:nowrap">${d.toLocaleDateString('es-AR',{day:'numeric',month:'short'})}</td>
+        <td>
+          <div style="font-weight:600;font-size:13px">${b.client}</div>
+          ${b.notes ? '<div style="font-size:11px;color:var(--t2);margin-top:1px">📝 ' + b.notes.substring(0,30) + (b.notes.length>30?'…':'') + '</div>' : ''}
+        </td>
+        <td style="font-weight:700;color:var(--blue);white-space:nowrap">$${b.price.toLocaleString('es-AR')}</td>
+        <td>
+          ${isPend
+            ? '<span style="font-size:11px;font-weight:700;background:var(--orange-lt);color:var(--orange);padding:3px 8px;border-radius:6px;">Pendiente</span>'
+            : '<span style="font-size:11px;font-weight:700;background:var(--green-lt);color:var(--green);padding:3px 8px;border-radius:6px;">Confirmada</span>'}
+        </td>
+        <td>
+          <div style="display:flex;gap:6px;align-items:center;">
+            ${isPend ? '<button class="btn-confirm" style="font-size:11px;padding:4px 8px;" onclick="confirmBooking(' + b.id + ')">✓</button>' : ''}
+            ${b.phone ? waLink(b.phone) : ''}
+            <button class="btn-icon edit" onclick="openEdit(${b.id})" title="Editar">✏️</button>
+            <button class="btn-icon danger" onclick="deleteBookingById(${b.id})" title="Eliminar">🗑</button>
+          </div>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    table.appendChild(tbody);
+    container.appendChild(table);
+
+  } else {
+    // LIST VIEW
+    sorted.forEach(b => {
+      const d      = new Date(b.date + 'T00:00:00');
+      const day    = d.getDate();
+      const mon    = d.toLocaleString('es-ES', { month: 'short' });
+      const isPend = b.status === 'pending';
+      const bgColor = isPend ? 'var(--orange)' : 'var(--blue)';
+
+      const paid   = (b.paid1||0) + (b.paid2||0);
+      const balance = Math.max(0, (b.price||0) - paid);
+      const pct     = b.price > 0 ? Math.min(100, Math.round(paid / b.price * 100)) : 0;
+      let pillClass = paid === 0 ? 'none' : balance === 0 ? 'full' : 'partial';
+      let pillTxt   = paid === 0
+        ? '$ Sin seña'
+        : balance === 0
+          ? '✓ Pagado'
+          : pct + '% — falta $' + balance.toLocaleString('es-AR');
+
+      const row = document.createElement('div');
+      row.className = 'ev-row';
+      row.innerHTML = `
+        <div class="ev-date" style="background:${bgColor};color:#fff">
+          <div class="ev-date-d">${day}</div>
+          <div class="ev-date-m">${mon}</div>
+        </div>
+        <div class="ev-info">
+          <div class="ev-name">${b.client}</div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px;">
+            ${isPend ? '<span class="ev-tag">Pendiente</span>' : ''}
+            <span class="pay-pill ${pillClass}">${pillTxt}</span>
+          </div>
+          <div class="ev-price" style="margin-top:2px">Total: $${(b.price||0).toLocaleString('es-AR')}</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
+          ${isPend ? '<button class="btn-confirm" onclick="confirmBooking(' + b.id + ')">✓ Confirmar</button>' : '<span class="ev-confirmed">✓</span>'}
+          ${waLink(b.phone)}
+          <button class="btn-icon edit" onclick="openEdit(${b.id})" title="Editar">✏️</button>
+          <button class="btn-icon danger" onclick="deleteBookingById(${b.id})" title="Eliminar">🗑</button>
+        </div>
+      `;
+      container.appendChild(row);
+    });
+  }
+}
+
+function confirmBooking(id) {
+  const bk = bookings.find(b => b.id === id);
+  if (!bk) return;
+  bk.status = "confirmed";
+  refreshAll();
+  showToast(bk.client + " confirmado", "✅");
+}
+
+function saveBooking() {
+  const client = document.getElementById('f-client').value.trim();
+  const date   = document.getElementById('f-date').value;
+  const price  = parseInt(document.getElementById('f-price').value) || 0;
+
+  if (!client || !date) { showToast('Completá nombre y fecha', '⚠️'); return; }
+  if (bookings.find(b => b.date === date)) { showToast('Esa fecha ya está ocupada', '🚫'); return; }
+
+  bookings.push({ id: Date.now(), client, date, price, paid1: 0, paid2: 0, status: 'confirmed', phone: '', notes: '' });
+  refreshAll();
+  closeModal('booking');
+  showToast('Reserva guardada', '✅');
+
+  // Reset
+  document.getElementById('f-client').value = '';
+  document.getElementById('f-date').value   = '';
+  document.getElementById('f-price').value  = '';
+}
+
+/* ═══════════════════════════════════════
+   CLIENT CALENDAR
+═══════════════════════════════════════ */
+function openCalModal() {
+  renderClientCal();
+  openModal('cal');
+}
+
+function openInquiry(dayStr) {
+  closeModal('cal');
+
+  const dt  = new Date(dayStr + 'T00:00:00');
+  const dow = dt.getDay(); // 0=Sun,5=Fri,6=Sat
+  const price = (dow === 5 || dow === 6 || dow === 0) ? prices.weekend : prices.weekday;
+
+  document.getElementById('c-date').value          = dayStr;
+  document.getElementById('c-name').value          = '';
+  document.getElementById('c-phone').value         = '';
+  document.getElementById('c-price-display').textContent = '$' + price.toLocaleString('es-AR');
+  document.getElementById('c-price-display').dataset.val = price;
+
+  openModal('inquiry');
+}
+
+/* ═══════════════════════════════════════
+   INQUIRY (Client)
+═══════════════════════════════════════ */
+function saveInquiry() {
+  const name  = document.getElementById('c-name').value.trim();
+  const phone = document.getElementById('c-phone').value.trim();
+  const date  = document.getElementById('c-date').value;
+  const price = parseInt(document.getElementById('c-price-display').dataset.val) || 0;
+
+  if (!name || !phone) { showToast('Completá nombre y teléfono', '⚠️'); return; }
+
+  bookings.push({ id: Date.now(), client: name, date, price, paid1: 0, paid2: 0, status: 'pending', phone, notes: '' });
+  persist();
+  renderStats();
+  renderEventList();
+
+  closeModal('inquiry');
+
+  // Fill confirm modal
+  const dt = new Date(date + 'T00:00:00');
+  document.getElementById('conf-date').textContent  = dt.toLocaleDateString('es-AR', { weekday:'long', day:'numeric', month:'long' });
+  document.getElementById('conf-price').textContent = '$' + price.toLocaleString('es-AR');
+  openModal('confirm');
+}
+
+/* ═══════════════════════════════════════
+   EDIT / DELETE
+═══════════════════════════════════════ */
+function openEdit(id) {
+  const b = bookings.find(b => b.id === id);
+  if (!b) return;
+  document.getElementById('e-id').value     = id;
+  document.getElementById('e-client').value = b.client;
+  document.getElementById('e-date').value   = b.date;
+  document.getElementById('e-price').value  = b.price;
+  document.getElementById('e-paid1').value  = b.paid1 || '';
+  document.getElementById('e-paid2').value  = b.paid2 || '';
+  document.getElementById('e-phone').value  = b.phone || '';
+  document.getElementById('e-notes').value  = b.notes || '';
+  document.getElementById('e-status').value = b.status;
+  updatePaymentCalc();
+  openModal('edit');
+}
+
+function updatePaymentCalc() {
+  const total  = parseInt(document.getElementById('e-price').value)  || 0;
+  const paid1  = parseInt(document.getElementById('e-paid1').value)   || 0;
+  const paid2  = parseInt(document.getElementById('e-paid2').value)   || 0;
+  const paid   = paid1 + paid2;
+  const balance = Math.max(0, total - paid);
+  const pct    = total > 0 ? Math.min(100, Math.round(paid / total * 100)) : 0;
+
+  document.getElementById('ps-total').textContent   = '$' + total.toLocaleString('es-AR');
+  document.getElementById('ps-paid').textContent    = '$' + paid.toLocaleString('es-AR');
+  document.getElementById('ps-balance').textContent = '$' + balance.toLocaleString('es-AR');
+  document.getElementById('pay-bar-fill').style.width = pct + '%';
+
+  const bar   = document.getElementById('pay-bar-fill');
+  const stxt  = document.getElementById('ps-status-txt');
+  const balEl = document.getElementById('ps-balance');
+
+  if (paid === 0) {
+    bar.style.background = 'var(--red)';
+    balEl.style.color = 'var(--red)';
+    stxt.textContent = '⚠ Sin pagos registrados';
+    stxt.style.color = 'var(--red)';
+  } else if (balance === 0) {
+    bar.style.background = 'var(--green)';
+    balEl.style.color = 'var(--green)';
+    stxt.textContent = '✓ Pagado en su totalidad';
+    stxt.style.color = 'var(--green)';
+  } else {
+    bar.style.background = 'var(--orange)';
+    balEl.style.color = 'var(--orange)';
+    stxt.textContent = pct + '% abonado — falta $' + balance.toLocaleString('es-AR');
+    stxt.style.color = 'var(--orange)';
+  }
+}
+
+function saveEdit() {
+  const id     = parseInt(document.getElementById('e-id').value);
+  const b      = bookings.find(b => b.id === id);
+  if (!b) return;
+  const newDate = document.getElementById('e-date').value;
+  // Check date conflict (excluding self)
+  if (bookings.find(x => x.date === newDate && x.id !== id)) {
+    showToast('Esa fecha ya está ocupada', '🚫'); return;
+  }
+  b.client = document.getElementById('e-client').value.trim();
+  b.date   = newDate;
+  b.price  = parseInt(document.getElementById('e-price').value) || b.price;
+  b.paid1  = parseInt(document.getElementById('e-paid1').value) || 0;
+  b.paid2  = parseInt(document.getElementById('e-paid2').value) || 0;
+  b.phone  = document.getElementById('e-phone').value.trim();
+  b.notes  = document.getElementById('e-notes').value.trim();
+  b.status = document.getElementById('e-status').value;
+  refreshAll();
+  closeModal('edit');
+  showToast('Reserva actualizada', '✅');
+}
+
+function deleteBooking() {
+  const id = parseInt(document.getElementById('e-id').value);
+  deleteBookingById(id);
+  closeModal('edit');
+}
+
+function deleteBookingById(id) {
+  const b = bookings.find(b => b.id === id);
+  if (!b) return;
+  if (!confirm('¿Eliminar la reserva de "' + b.client + '"?')) return;
+  bookings = bookings.filter(b => b.id !== id);
+  refreshAll();
+  showToast('Reserva eliminada', '🗑');
+}
+
+/* ═══════════════════════════════════════
+   PRICES
+═══════════════════════════════════════ */
+function openModal_prices_prefill() {
+  document.getElementById('p-weekday').value = prices.weekday;
+  document.getElementById('p-weekend').value = prices.weekend;
+}
+
+function savePrices() {
+  const wd = parseInt(document.getElementById('p-weekday').value);
+  const we = parseInt(document.getElementById('p-weekend').value);
+  if (!wd || !we) { showToast('Ingresá valores válidos', '⚠️'); return; }
+  prices = { weekday: wd, weekend: we };
+  try { localStorage.setItem('qa_prices', JSON.stringify(prices)); } catch(e) {}
+  closeModal('prices');
+  showToast('Precios actualizados', '✅');
+}
+
+/* ═══════════════════════════════════════
+   EXPORT CSV
+═══════════════════════════════════════ */
+function exportCSV() {
+  const headers = ['Fecha','Cliente','Teléfono','Total','Seña','2do Pago','Saldo','Estado','Notas'];
+  const rows = bookings
+    .sort((a,b) => a.date.localeCompare(b.date))
+    .map(b => {
+      const paid = (b.paid1||0) + (b.paid2||0);
+      const saldo = Math.max(0,(b.price||0) - paid);
+      return [
+        b.date,
+        '"' + (b.client||'').replace(/"/g,'""') + '"',
+        b.phone || '',
+        b.price || 0,
+        b.paid1 || 0,
+        b.paid2 || 0,
+        saldo,
+        b.status === 'confirmed' ? 'Confirmada' : 'Pendiente',
+        '"' + (b.notes||'').replace(/"/g,'""') + '"'
+      ].join(',');
+    });
+  const csv = [headers.join(','), ...rows].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = 'reservas-quinta-antu.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('CSV exportado', '📊');
+}
+
+/* ═══════════════════════════════════════
+   PHOTOS & CAROUSEL
+═══════════════════════════════════════ */
+function renderPhotos() {
+  // Admin grid
+  const grid = document.getElementById('photo-grid');
+  grid.innerHTML = '';
+
+  photos.forEach((src, i) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'photo-item';
+    wrap.innerHTML = `<img src="${src}" alt="foto"><button class="photo-del" onclick="removePhoto(${i})">✕</button>`;
+    grid.appendChild(wrap);
+  });
+
+  // Add button
+  const addBtn = document.createElement('div');
+  addBtn.className = 'photo-add';
+  addBtn.innerHTML = '<span class="photo-add-icon">📷</span><span>Agregar</span>';
+  addBtn.onclick = () => document.getElementById('photo-input').click(); // opens bulk
+  grid.appendChild(addBtn);
+
+  // Client carousel
+  const track = document.getElementById('carousel-track');
+  const dots  = document.getElementById('car-dots');
+  track.innerHTML = '';
+  dots.innerHTML  = '';
+
+  if (!photos.length) {
+    track.innerHTML = `
+      <div class="carousel-empty" style="min-width:100%">
+        <div class="carousel-empty-icon">🌳</div>
+        <span>Sin fotos cargadas aún</span>
+      </div>`;
+    return;
+  }
+
+  photos.forEach((src, i) => {
+    const slide = document.createElement('div');
+    slide.className = 'carousel-slide';
+    slide.style.backgroundImage = `url(${src})`;
+    track.appendChild(slide);
+
+    const dot = document.createElement('div');
+    dot.className = 'car-dot' + (i === 0 ? ' active' : '');
+    dots.appendChild(dot);
+  });
+
+  carSlide = 0;
+  updateCarousel();
+}
+
+// Array en memoria para el modal de carga masiva
+let bulkSrcs = [];
+
+function readFile(file) {
+  return new Promise(resolve => {
+    const r = new FileReader();
+    r.onload = e => resolve(e.target.result);
+    r.readAsDataURL(file);
+  });
+}
+
+async function previewBulk(input) {
+  const files = Array.from(input.files);
+  if (!files.length) return;
+  input.value = '';
+
+  // Leer todas en paralelo y SUMAR a las ya existentes en el modal
+  const newSrcs = await Promise.all(files.map(readFile));
+  bulkSrcs = bulkSrcs.concat(newSrcs);
+
+  renderBulkGrid();
+  openModal('bulk');
+}
+
+function renderBulkGrid() {
+  const grid = document.getElementById('bulk-preview-grid');
+  grid.innerHTML = '';
+  bulkSrcs.forEach((src, i) => {
+    const div = document.createElement('div');
+    div.className = 'bulk-thumb';
+    div.innerHTML = '<img src="' + src + '"><button class="photo-del" onclick="removeBulkThumb(' + i + ')">✕</button>';
+    grid.appendChild(div);
+  });
+  const n = bulkSrcs.length;
+  document.getElementById('bulk-count').textContent = n + ' foto' + (n !== 1 ? 's' : '');
+}
+
+function removeBulkThumb(idx) {
+  bulkSrcs.splice(idx, 1);
+  renderBulkGrid();
+}
+
+function confirmBulk() {
+  if (!bulkSrcs.length) { closeModal('bulk'); return; }
+  const n = bulkSrcs.length;
+  photos.push(...bulkSrcs);
+  bulkSrcs = [];
+  // Las fotos en base64 pueden superar el límite de localStorage (5MB)
+  // Se guardan solo si caben, si no igual funcionan en memoria para la sesión
+  try { localStorage.setItem('qa_photos', JSON.stringify(photos)); } catch(e) {}
+  // Cerrar DESPUÉS de procesar para que closeModal no resetee bulkSrcs antes de tiempo
+  document.getElementById('overlay-bulk').classList.remove('open');
+  renderPhotos();
+  showToast(n + ' foto' + (n !== 1 ? 's' : '') + ' agregada' + (n !== 1 ? 's' : ''), '🖼️');
+}
+
+function removePhoto(index) {
+  photos.splice(index, 1);
+  try { localStorage.setItem('qa_photos', JSON.stringify(photos)); } catch(e) {}
+  renderPhotos();
+}
+
+function slide(dir) {
+  if (photos.length <= 1) return;
+  carSlide = (carSlide + dir + photos.length) % photos.length;
+  updateCarousel();
+}
+
+function updateCarousel() {
+  document.getElementById('carousel-track').style.transform = `translateX(-${carSlide * 100}%)`;
+  document.querySelectorAll('.car-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === carSlide);
+  });
+}
+</script>
+
+<!-- ══ LOGIN OVERLAY ══ -->
+<div id="login-overlay" class="hidden">
+  <div class="login-card">
+    <div class="login-logo">Quinta<span>Antü</span></div>
+    <div class="login-subtitle">Acceso exclusivo para administradores</div>
+
+    <label class="login-label">Contraseña</label>
+    <div class="login-input-wrap">
+      <input
+        class="login-input"
+        type="password"
+        id="login-pass"
+        placeholder="••••••••"
+        autocomplete="current-password"
+        onkeydown="if(event.key==='Enter') doLogin()"
+      >
+      <button class="login-eye" onclick="toggleLoginEye()" id="login-eye-btn" tabindex="-1">👁</button>
+    </div>
+
+    <button class="login-btn" onclick="doLogin()">Ingresar al panel →</button>
+    <div class="login-error" id="login-error"></div>
+    <div class="login-hint">Ingresá con tu contraseña de administrador</div>
+  </div>
+</div>
+
+</body>
+</html>
