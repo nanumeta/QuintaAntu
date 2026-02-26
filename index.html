@@ -648,15 +648,78 @@ nav {
 .modal-footer .btn-cancel:hover { background: #e5e5ea; }
 
 /* ── RESPONSIVE ──────────────────────────────────── */
+/* ── RESPONSIVE ──────────────────────────────────── */
 @media (max-width: 800px) {
-  .owner-grid { grid-template-columns: 1fr; }
-  .stats-grid { grid-template-columns: 1fr 1fr; }
-  .hero h1    { font-size: 36px; }
-  .field-row  { grid-template-columns: 1fr; }
+  .owner-grid  { grid-template-columns: 1fr; }
+  .stats-grid  { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .hero h1     { font-size: 36px; }
+  .field-row   { grid-template-columns: 1fr; }
+  .wrap        { padding: 20px 14px; }
+
+  /* Stats compactas horizontales */
+  .stat        { padding: 16px 14px; border-radius: 18px; }
+  .stat-icon   { width: 34px; height: 34px; font-size: 16px; margin-bottom: 10px; border-radius: 10px; }
+  .stat-val    { font-size: 20px; }
+  .stat-lbl    { font-size: 11px; }
+  .stat-sub    { font-size: 10px; }
+
+  /* Card head: wrap en 2 líneas */
+  .card-head   { flex-wrap: wrap; gap: 8px; padding: 14px 16px; }
+  .card-title  { font-size: 15px; }
+
+  /* Reservas: botones en fila secundaria */
+  .ev-row      { flex-wrap: wrap; padding: 12px 14px; gap: 10px; }
+  .ev-actions  { width: 100%; display: flex; gap: 6px; flex-wrap: wrap; }
+
+  /* Reducir padding del calendario */
+  .cal-wrap    { padding: 14px 14px; }
+  .cal-day     { font-size: 12px; border-radius: 8px; }
+
+  /* Nav compacta */
+  nav          { padding: 0 14px; gap: 8px; }
+  .logo        { font-size: 16px; }
+  .seg-btn     { padding: 5px 12px; font-size: 12px; }
+  .admin-badge { font-size: 10px; padding: 3px 8px; }
+  .badge-admin { display: none; }
 }
 
 @media (max-width: 480px) {
-  .stats-grid { grid-template-columns: 1fr; }
+  /* Stats: 3 en fila pero más chicas */
+  .stats-grid  { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat        { padding: 12px 10px; border-radius: 16px; }
+  .stat-icon   { width: 28px; height: 28px; font-size: 14px; margin-bottom: 8px; border-radius: 8px; }
+  .stat-val    { font-size: 17px; letter-spacing: -.3px; }
+  .stat-lbl    { font-size: 10px; }
+  .stat-sub    { display: none; }
+
+  /* Reservas: compactar botones */
+  .btn-confirm { font-size: 11px; padding: 5px 10px; }
+  .btn-wa      { font-size: 11px; padding: 5px 10px; }
+  .btn-wa svg  { display: none; }
+  .ev-name     { font-size: 13px; }
+  .ev-price    { font-size: 11px; }
+
+  /* Card head: apilar controles */
+  .card-head   { padding: 12px 14px; }
+
+  /* Página de reservas */
+  .hero        { padding: 32px 0 24px; }
+  .hero h1     { font-size: 28px; }
+  .hero p      { font-size: 14px; }
+  .q-info      { padding: 20px 16px; }
+  .price-strip { gap: 0; }
+  .price-col   { padding: 14px 16px; }
+
+  /* Modal más cómodo */
+  .modal       { padding: 22px 18px; border-radius: 22px; }
+  .modal-title { font-size: 19px; }
+
+  /* Wrap */
+  .wrap        { padding: 16px 12px; }
+
+  /* Page title */
+  .page-title  { font-size: 26px; }
+  .page-sub    { font-size: 13px; }
 }
 
 /* ── VIEW TOGGLE ─────────────────────────────────── */
@@ -899,6 +962,15 @@ nav {
 }
 .admin-badge:hover { background: rgba(255,59,48,.15); border-color: rgba(255,59,48,.3); color: #FF3B30; }
 
+
+/* ── NAV RESPONSIVE ──────────────────────────────── */
+@media (max-width: 400px) {
+  .badge-full   { display: none !important; }
+  .badge-short  { display: inline !important; }
+  .seg-btn      { padding: 5px 9px; font-size: 11px; }
+  .logo         { font-size: 15px; }
+  nav           { gap: 6px; }
+}
 </style>
 </head>
 <body>
@@ -911,7 +983,10 @@ nav {
     <button class="seg-btn active" id="btn-reservar" onclick="showView('client', this)">Reservar</button>
   </div>
   <div id="session-badge" style="display:none">
-    <span class="admin-badge" onclick="logout()" title="Cerrar sesión">✓ Admin · Salir</span>
+    <span class="admin-badge" onclick="logout()" title="Cerrar sesión">
+      <span class="badge-full">✓ Admin · Salir</span>
+      <span class="badge-short" style="display:none">✓ Salir</span>
+    </span>
   </div>
 </nav>
 
@@ -996,7 +1071,7 @@ nav {
       <div class="card" style="height:fit-content">
         <div class="card-head">
           <span class="card-title">Reservas</span>
-          <div style="display:flex;gap:6px;align-items:center;">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
             <button class="view-toggle active" id="toggle-list" onclick="setListView('list')" title="Lista">☰</button>
             <button class="view-toggle" id="toggle-table" onclick="setListView('table')" title="Tabla">⊞</button>
             <button class="btn btn-ghost" style="font-size:12px;padding:7px 12px;" onclick="exportCSV()">↓ CSV</button>
@@ -1722,7 +1797,7 @@ function renderEventList() {
           </div>
           <div class="ev-price" style="margin-top:2px">Total: $${(b.price||0).toLocaleString('es-AR')}</div>
         </div>
-        <div style="display:flex;gap:6px;flex-shrink:0;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
+        <div class="ev-actions">
           ${isPend ? '<button class="btn-confirm" onclick="confirmBooking(' + b.id + ')">✓ Confirmar</button>' : '<span class="ev-confirmed">✓</span>'}
           ${waLink(b.phone)}
           <button class="btn-icon edit" onclick="openEdit(${b.id})" title="Editar">✏️</button>
